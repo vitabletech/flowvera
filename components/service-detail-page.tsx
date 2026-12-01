@@ -40,10 +40,12 @@ export function ServiceDetailPage({ title, content }: { title: string; content: 
               <div className="service-large-image">
                 <Image src={assetPath(content.engineeringImage)} alt={content.engineeringAlt} fill loading="eager" sizes="(max-width: 960px) 90vw, 588px" />
               </div>
-              <div className="service-quality">
-                <h3><ShieldCheck size={17} aria-hidden="true" />{content.qualityLabel}</h3>
-                <p>{content.qualityCopy}</p>
-              </div>
+              {content.qualityLabel && content.qualityCopy ? (
+                <div className="service-quality">
+                  <h3><ShieldCheck size={17} aria-hidden="true" />{content.qualityLabel}</h3>
+                  <p>{content.qualityCopy}</p>
+                </div>
+              ) : null}
             </div>
             <div className="service-detail-copy">
               <h2>{content.engineeringTitle}</h2>

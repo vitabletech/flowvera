@@ -12,12 +12,12 @@ async function loadModule(file) {
 const { servicePages } = await loadModule("../lib/service-pages.ts");
 const { services } = await loadModule("../lib/services.ts");
 
-test("the five core catalog services have complete, distinct detail pages", () => {
+test("the core catalog services have complete, distinct detail pages", () => {
   const coreServices = services.filter(service => service.slug !== "specialty-chemicals");
   assert.deepEqual(Object.keys(servicePages).sort(), coreServices.map(service => service.slug).sort());
   assert.equal(servicePages["specialty-chemicals"], undefined);
-  assert.equal(new Set(Object.values(servicePages).map(page => page.engineeringCopy)).size, 5);
-  assert.equal(new Set(Object.values(servicePages).map(page => page.processTitle)).size, 5);
+  assert.equal(new Set(Object.values(servicePages).map(page => page.engineeringCopy)).size, coreServices.length);
+  assert.equal(new Set(Object.values(servicePages).map(page => page.processTitle)).size, coreServices.length);
   for (const { slug } of coreServices) {
     const page = servicePages[slug];
     assert.equal(page.systems.length, 5, slug);

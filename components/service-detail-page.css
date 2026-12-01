@@ -56,7 +56,7 @@
 
 @media (min-width: 1024px) {
   .service-page .footer-col a { min-height: 24px; }
-  .service-page .footer-bottom a { min-height: 24px; }
+  .service-page .footer-bottom a, .service-page .footer-legal > span { min-height: 24px; }
   .service-page .footer-bottom { padding-top: 16px; }
 }
 @media (max-width: 1250px) {

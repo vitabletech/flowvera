@@ -7,7 +7,7 @@ import { assetPath } from "@/lib/asset-path";
 import { services, serviceHref } from "@/lib/services";
 import { useLoopingCarousel } from "@/components/use-looping-carousel";
 
-const carouselServices = services.slice(0, 5);
+const carouselServices = services;
 
 export function ServicesCarousel() {
   const { index, setIndex, dragging, regionProps, swipeProps, stopped, trackRef, windowRef, slides, isVisible, revealOnFocus, trackStyle, onTransitionEnd } = useLoopingCarousel(carouselServices, 408);

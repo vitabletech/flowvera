@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { services } from "@/lib/services";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { CheckCircle2, Mail, RefreshCw } from "lucide-react";
 
-const subscribe = () => () => {};
+const subscribe = () => () => { };
 
 export function EnquiryForm({ topic, demo = false }: { topic?: string; demo?: boolean }) {
   const [message, setMessage] = useState("");
@@ -84,9 +83,7 @@ export function EnquiryForm({ topic, demo = false }: { topic?: string; demo?: bo
     <section className="enquiry-panel" id="enquire" aria-labelledby="enquiry-title">
       <div className="enquiry-panel-header">
         <h2 id="enquiry-title">{demo ? "Request a Plant Demo" : "Enquire About This Solution"}</h2>
-        <p className="enquiry-subtitle">
-          Fill out the form below. When submitted, your enquiry will be sent directly to our engineering team on <strong>WhatsApp (+966 50 860 7349)</strong> for rapid assistance.
-        </p>
+
       </div>
 
       <form onSubmit={prepareRequest} onChange={() => setMessage("")}>
@@ -104,9 +101,6 @@ export function EnquiryForm({ topic, demo = false }: { topic?: string; demo?: bo
                 {services.map((s) => (
                   <option key={s.slug} value={s.title}>{s.title}</option>
                 ))}
-                <option value="Specialty Chemicals">Specialty Water Treatment Chemicals</option>
-                <option value="Spare Parts & Instrumentation">Spare Parts &amp; Instrumentation</option>
-                <option value="Industrial Tanks & Storage">Industrial Tanks &amp; Storage Solutions</option>
                 <option value="Help Choosing a Solution">Help choosing a solution (General Advisory)</option>
               </select>
             </label>
@@ -167,7 +161,7 @@ export function EnquiryForm({ topic, demo = false }: { topic?: string; demo?: bo
           </label>
 
           <p className="form-wide form-notice">
-            Your details are sent directly to our verified WhatsApp line for immediate review. Read our <Link href="/privacy/">Privacy Policy</Link> for details.
+            Your details are sent directly to our verified WhatsApp line for immediate engineering review.
           </p>
 
           <div className="form-wide form-submit-wrap">

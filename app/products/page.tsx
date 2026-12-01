@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Products & Services",
-  "Explore FlowVera water treatment systems, RO services, filtration, pumps, tanks and specialty chemicals in Saudi Arabia.",
+  "Explore FlowVera water treatment systems, RO maintenance, membranes, filtration and specialty chemicals in Saudi Arabia.",
   "/products/"
 );
 
@@ -35,13 +35,14 @@ function ProductsHero() {
           <span aria-current="page">Products &amp; Services</span>
         </nav>
         <h1>Products &amp; Services</h1>
-        <p>Engineered water treatment systems, RO maintenance, filtration media, pumps, tanks, and specialty chemicals.</p>
+        <p>Engineered water treatment systems, RO maintenance, membranes, filtration media, and specialty chemicals.</p>
       </div>
     </section>
   );
 }
 
 export default function ProductsPage() {
+  const catalogServices = services.filter((s) => s.slug !== "specialty-chemicals");
   return (
     <>
       <ScrollToTop />
@@ -52,11 +53,11 @@ export default function ProductsPage() {
           <p className="eyebrow">OUR SOLUTIONS</p>
           <h2>Comprehensive Water Treatment &amp; Engineering Portfolio</h2>
           <p className="page-intro">
-            Explore our full suite of industrial water treatment technologies, maintenance services, replacement spares, and treatment chemicals engineered for operations across Saudi Arabia.
+            Explore our industrial water treatment plants, reverse osmosis technical services, and membrane, filtration &amp; ion exchange systems engineered for operations across Saudi Arabia.
           </p>
         </div>
         <div className="product-grid">
-          {services.map(s => (
+          {catalogServices.map(s => (
             <article className="service-card" key={s.slug}>
               <Link className="service-card-link" href={serviceHref(s.slug)}>
                 <div className="service-image">

@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Contact Us & Request a Quotation",
-  "Contact FlowVera for industrial water treatment systems, RO maintenance, specialty chemicals, tanks, and spare parts across Saudi Arabia. Direct WhatsApp and engineering support.",
+  "Contact FlowVera for industrial water treatment systems, RO maintenance, membranes & filtration, and specialty chemicals across Saudi Arabia. Direct WhatsApp and engineering support.",
   "/enquiry/"
 );
 
@@ -71,17 +71,20 @@ export default function EnquiryPage() {
             <p>Average response &lt; 15 mins during business hours</p>
           </a>
 
-          <a href="tel:+966508607349" className="contact-quick-card">
+          <div className="contact-quick-card">
             <div className="contact-quick-header">
               <div className="contact-quick-icon">
                 <Phone size={22} />
               </div>
               <ArrowUpRight size={16} color="#2c77a7" />
             </div>
-            <h3>Direct Phone Line</h3>
-            <strong>+966 50 860 7349</strong>
+            <h3>Direct Phone Lines</h3>
+            <div className="contact-quick-numbers">
+              <a href="tel:+966508607349"><strong>+966 50 860 7349</strong></a>
+              <a href="tel:+966559250208"><strong>+966 55 925 0208</strong></a>
+            </div>
             <p>Sun – Thu, 8:00 AM – 6:00 PM (AST)</p>
-          </a>
+          </div>
 
           <a href="mailto:info@flowveraarabia.com?subject=Enquiry%20via%20FlowVera%20Website" className="contact-quick-card">
             <div className="contact-quick-header">

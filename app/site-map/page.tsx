@@ -4,7 +4,7 @@ import { publicPages } from "@/lib/services";
 import { assetPath } from "@/lib/asset-path";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Sitemap", "Browse FlowVera pages, product categories, enquiry and demo requests, and draft legal policies.", "/site-map/");
+export const metadata = pageMetadata("Sitemap", "Browse FlowVera pages, product categories, and enquiry requests.", "/site-map/");
 
 export default function SitemapPage() {
   return <ContentPage title="Sitemap" intro="Find every public page and the main sections of the FlowVera website.">
@@ -13,7 +13,7 @@ export default function SitemapPage() {
       <section><h2>Homepage sections</h2><ul>{[
         ["Water treatment process", "journey"], ["Solutions", "services"],
         ["Projects", "projects"], ["Specialty chemicals", "chemicals"], ["Contact and office locations", "contact"]
-      ].map(([title, id]) => <li key={id}><Link href={`/#${id}`}>{title}</Link></li>)}</ul><h2>For search engines</h2><a href={assetPath("/sitemap.xml")}>View XML sitemap</a><p>Draft legal pages are available above but excluded from the XML sitemap until approved.</p></section>
+      ].map(([title, id]) => <li key={id}><Link href={`/#${id}`}>{title}</Link></li>)}</ul><h2>For search engines</h2><a href={assetPath("/sitemap.xml")}>View XML sitemap</a></section>
     </div>
   </ContentPage>;
 }

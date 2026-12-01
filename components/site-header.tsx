@@ -12,9 +12,7 @@ const dropdownServices = services.filter(s => s.slug !== "specialty-chemicals");
 const links = [
   { label: "About Us", href: "/about-us/" },
   { label: "Products & Services", href: "/products/" },
-  { label: "Specialty Chemicals", href: serviceHref("specialty-chemicals") },
-  { label: "Spare Parts", href: "/spare-parts/" },
-  { label: "Tanks", href: "/tanks/" }
+  { label: "Specialty Chemicals", href: serviceHref("specialty-chemicals") }
 ];
 
 export function SiteHeader() {
