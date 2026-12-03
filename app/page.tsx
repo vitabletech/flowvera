@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Mail, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { SiteHeader } from "@/components/site-header";
 import { Reveal } from "@/components/reveal";
 import { ServicesCarousel } from "@/components/services-carousel";
 import { GalleryCarousel } from "@/components/gallery-carousel";
 import { ProcessVisual } from "@/components/process-visual";
-import { OfficeMap } from "@/components/office-map";
+import { ContactSection } from "@/components/contact-section";
 import { TrustedLogos } from "@/components/trusted-logos";
 import { assetPath } from "@/lib/asset-path";
 import { organizationData } from "@/lib/seo";
 import { SiteFooter } from "@/components/site-footer";
+import { AboutHashRedirect } from "@/components/about-hash-redirect";
 import { serviceHref } from "@/lib/services";
 
 function Hero() {
@@ -47,7 +48,13 @@ function AboutSection() {
         <h2>Engineering Better Water Solutions.</h2>
         <p>Water treatment demands precision engineering, robust equipment, and dedicated technical care. At FlowVera, we unite industrial-grade filtration, treatment systems, and field expertise to keep critical infrastructure operating smoothly.</p>
         <p>Whether addressing high-salinity brackish intake, delicate beverage standards, or strict pharmaceutical feed loops, we provide unified single-source reliability across hardware, chemicals, and service.</p>
-        <Link className="button button-primary" href="#contact">About Us<ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <Link
+          className="button button-primary"
+          href="/about-us/"
+          scroll={true}
+        >
+          About Us<ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </Reveal>
       <Reveal className="about-image" direction="right">
         <Image
@@ -130,41 +137,6 @@ function ClientsSection() {
   );
 }
 
-function ContactSection() {
-  return (
-    <section className="contact-section" id="contact">
-      <Reveal className="contact-copy" direction="left">
-        <div>
-          <p className="eyebrow">GET IN TOUCH</p>
-          <h2>Let’s Talk About Your Water Treatment Needs.</h2>
-          <p className="contact-intro">Have a project in mind or need help finding the right solution? Tell us what you’re looking for. Our team is ready to help.</p>
-        </div>
-        <div className="help-list">
-          <h3>How Can We Help?</h3>
-          <p><Check size={17} />Help choosing the right solution</p>
-          <p><Check size={17} />Support with products and services</p>
-          <p><Check size={17} />Assistance with your requirements</p>
-        </div>
-        <div className="contact-shortcuts">
-          <a href="mailto:info@flowveraarabia.com" aria-label="Email FlowVera">
-            <Mail size={28} />
-            <span>Email Us <ArrowUpRight size={15} /></span>
-          </a>
-          <a href="tel:+966508607349" aria-label="Call FlowVera">
-            <Phone size={28} />
-            <span>Call Us <ArrowUpRight size={15} /></span>
-          </a>
-          <a href="https://wa.me/966508607349" target="_blank" rel="noreferrer" aria-label="Contact FlowVera on WhatsApp">
-            <WhatsAppIcon size={28} />
-            <span>WhatsApp <ArrowUpRight size={15} /></span>
-          </a>
-        </div>
-      </Reveal>
-      <Reveal direction="right"><OfficeMap /></Reveal>
-    </section>
-  );
-}
-
 function CallToAction() {
   return (
     <section className="cta-section">
@@ -180,6 +152,7 @@ function CallToAction() {
 export default function HomePage() {
   return (
     <>
+      <AboutHashRedirect />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData).replace(/</g, "\\u003c") }} />
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>

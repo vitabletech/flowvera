@@ -24,22 +24,6 @@ export const services = [
     requirements: ["Existing element, cartridge or vessel dimensions", "Source-water analysis and required water quality", "Quantity and replacement or new-installation requirements"]
   },
   {
-    slug: "pumps-dosing-automation",
-    title: "Pumps, Dosing & Automation Systems",
-    description: "Explore pumps, dosing equipment and automatic control systems for reliable water treatment operations.",
-    image: "/assets/optimized/service-4.webp",
-    details: "Discuss pumping, chemical dosing and control equipment for your water treatment application. The team can review your operating conditions and integration needs.",
-    requirements: ["Required flow rate and operating pressure", "Liquid or chemical being handled", "Power supply, controls and integration requirements"]
-  },
-  {
-    slug: "industrial-tanks",
-    title: "Industrial Tanks & Storage Solutions",
-    description: "We offer a range of industrial tanks for water storage and filtration applications.",
-    image: "/assets/optimized/service-5.webp",
-    details: "Enquire about tanks for storage or filtration applications. Capacity, material compatibility, available space and service conditions determine the appropriate option.",
-    requirements: ["Required capacity and intended contents", "Available installation space and connections", "Material, pressure and temperature requirements"]
-  },
-  {
     slug: "specialty-chemicals",
     title: "Specialty Water Treatment Chemicals",
     description: "Discuss antiscalants, biocides, corrosion and scale inhibitors, molybdate and acidic cleaners for your treatment process.",
@@ -55,12 +39,9 @@ export function serviceHref(slug: string): string {
 
 export const publicPages = [
   { title: "Home", href: "/" },
+  { title: "About Us", href: "/about-us/" },
   { title: "Products & Services", href: "/products/" },
   ...services.map((service) => ({ title: service.title, href: serviceHref(service.slug) })),
-  { title: "Spare Parts", href: "/spare-parts/" },
-  { title: "Tanks", href: "/tanks/" },
   { title: "Request a Quotation", href: "/enquiry/" },
-  { title: "Terms and Conditions", href: "/terms/" },
-  { title: "Privacy Policy", href: "/privacy/" },
   { title: "Sitemap", href: "/site-map/" }
 ];
